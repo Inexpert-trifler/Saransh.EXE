@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Stage 1-2 prop backup/contact sheets (kept locally, not deployed)
+/portfolio/assets/props/_*.png

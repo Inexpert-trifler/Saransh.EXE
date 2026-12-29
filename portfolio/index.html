@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>saransh — handwritten portfolio</title>
+  <meta name="description" content="Saransh Yadav — developer, builder & UI designer. A one-page portfolio written live by hand with a fountain pen." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <!-- Fonts: Instrument Serif + Caveat (Google Fonts) and Satoshi (Fontshare) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #f6f2e9;
+      --paper-dot: #d8d0bf;
+      --text: #16161a;
+      --muted: #6c675d;
+      --accent: #ff5a36;
+      --ink: #ff4d2e;
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-hand: "Caveat", "Comic Sans MS", cursive;
+      --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background: var(--paper);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: 0 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Soft fixed paper grain overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.24;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== Fixed Navigation ===== */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px clamp(18px, 4vw, 48px);
+      transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease, opacity 0.6s ease, transform 0.6s ease;
+      border-bottom: 1px solid transparent;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+    }
+
+    .site-nav.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .site-nav.is-scrolled {
+      background: rgba(246, 242, 233, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: rgba(22, 22, 26, 0.08);
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo svg {
+      height: 34px;
+      width: auto;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-logo:hover svg {
+      transform: rotate(-3deg) scale(1.04);
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.8vw, 34px);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1.5px solid var(--text);
+      transition: background-color 0.26s ease, border-color 0.26s ease, color 0.26s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--ink);
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      border-color: var(--ink);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav {
+      padding: 9px 18px;
+      font-size: 13px;
+    }
+
+    /* ===== Page Content Wrapper ===== */
+    .page-shell {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ===== Whole-page Continuous Ink SVG Layer ===== */
+    #ink-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+      overflow: visible;
+    }
+
+    /* ===== Fountain Pen Overlay ===== */
+    #pen-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 40;
+      pointer-events: none;
+      will-change: transform, filter;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    #pen-wrap.is-active {
+      opacity: 1;
+    }
+
+    #pen-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    #ink-drop {
+      position: fixed;
+      width: 8px;
+      height: 10px;
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      background: var(--ink);
+      pointer-events: none;
+      z-index: 39;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+
+    /* ===== Written Headings & Characters ===== */
+    .write-target {
+      font-family: var(--font-hand);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .write-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .write-char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(1.5px);
+      transform: translateY(3px);
+      will-change: opacity, transform, filter;
+    }
+
+    .kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .fade-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade-reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 20px 108px;
+      text-align: center;
+      overflow: visible;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    #doodle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 960px;
+      pointer-events: none;
+    }
+
+    .hero-inner a,
+    .hero-inner button {
+      pointer-events: auto;
+    }
+
+    .hero-hi {
+      margin: 0 0 -10px;
+      font-family: var(--font-hand);
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 600;
+      color: var(--ink);
+      transform: rotate(-2deg);
+      min-height: 1.25em;
+    }
+
+    .hero-word-wrap {
+      width: min(880px, 92vw);
+      aspect-ratio: 760 / 300;
+      position: relative;
+      margin: 0 auto 12px;
+    }
+
+    #hero-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-headline {
+      margin: 4px 0 14px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(32px, 4.4vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      max-width: 720px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+    }
+
+    .hero-subline {
+      margin: 0 0 28px;
+      max-width: 560px;
+      font-size: clamp(15px, 1.5vw, 17px);
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-stagger.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-hint {
+      position: absolute;
+      bottom: clamp(20px, 3.6vh, 36px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 3;
+      margin: 0;
+      font-family: var(--font-hand);
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--muted);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-hint.is-in {
+      opacity: 0.9;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hint-touch { display: none; }
+    @media (pointer: coarse) {
+      .hint-pointer { display: none; }
+      .hint-touch { display: inline; }
+      .hero { cursor: default; }
+    }
+
+    /* Ink Bottle */
+    .bottle-dock {
+      position: absolute;
+      right: clamp(16px, 4vw, 56px);
+      bottom: clamp(16px, 3.6vh, 42px);
+      z-index: 6;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .clear-doodle {
+      border: none;
+      background: transparent;
+      font-family: var(--font-hand);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-bottom: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, color 0.2s ease, transform 0.25s ease;
+    }
+
+    .clear-doodle.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .clear-doodle:hover {
+      color: var(--text);
+    }
+
+    .bottle-note {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-bottom: 58px;
+      margin-right: -8px;
+      pointer-events: none;
+      transform: rotate(-7deg);
+    }
+
+    .bottle-note span {
+      font-family: var(--font-hand);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+      transition: color 0.3s ease;
+    }
+
+    .bottle-note svg {
+      width: 34px;
+      height: 22px;
+      margin-top: 2px;
+      overflow: visible;
+    }
+
+    .bottle-btn {
+      position: relative;
+      display: block;
+      width: 96px;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transform: rotate(-4deg);
+      transform-origin: 50% 80%;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bottle-btn:hover,
+    .bottle-btn:focus-visible {
+      transform: rotate(-2deg) scale(1.06);
+      outline: none;
+    }
+
+    .bottle-btn:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 6px;
+      border-radius: 12px;
+    }
+
+    .bottle-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(4px 10px 10px rgba(22, 22, 26, 0.16));
+    }
+
+    .bottle-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .ink-ripple {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.85);
+      stroke-width: 1.6;
+      opacity: 0;
+      transform-origin: center;
+    }
+
+    .ink-ripple.is-rippling {
+      animation: bottleRipple 0.85s ease-out forwards;
+    }
+
+    @keyframes bottleRipple {
+      0%   { opacity: 0.9; rx: 4;  ry: 1.2; }
+      100% { opacity: 0;   rx: 38; ry: 9.5; }
+    }
+
+    .bottle-swatch-label {
+      position: absolute;
+      left: 50%;
+      bottom: -20px;
+      transform: translateX(-50%);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* ===== Shared Sections ===== */
+    .section {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(110px, 12vw, 168px) clamp(22px, 5vw, 56px);
+    }
+
+    .section-heading {
+      margin: 0 0 28px;
+      font-size: clamp(42px, 6vw, 72px);
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      max-width: 720px;
+    }
+
+    .about-text {
+      margin: 0 0 28px;
+      font-size: clamp(17px, 1.8vw, 20px);
+      line-height: 1.65;
+      color: var(--text);
+      max-width: 650px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .skills-list li {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.25px solid rgba(22, 22, 26, 0.22);
+      background: rgba(255, 255, 255, 0.45);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .skills-list li:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* ===== PROCESS ===== */
+    .process-header {
+      max-width: 640px;
+      margin-bottom: clamp(64px, 8vw, 96px);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(68px, 10vw, 118px);
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: clamp(24px, 4vw, 48px);
+      max-width: 660px;
+      position: relative;
+    }
+
+    .step:nth-child(even) {
+      margin-left: auto;
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .step-body {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(18px, 2.6vw, 28px);
+      flex: 1;
+    }
+
+    .step:nth-child(even) .step-body {
+      flex-direction: row-reverse;
+    }
+
+    .step-num-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 66px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: clamp(58px, 6vw, 76px);
+      font-style: italic;
+      line-height: 1;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .step-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-title {
+      margin: 2px 0 6px;
+      font-size: clamp(36px, 4.4vw, 50px);
+    }
+
+    .step-line {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 340px;
+    }
+
+    .step:nth-child(even) .step-line {
+      margin-left: auto;
+    }
+
+    .step-icon-box {
+      width: 140px;
+      height: 120px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* ===== WORK ===== */
+    .work-header {
+      max-width: 580px;
+      margin-bottom: clamp(56px, 7vw, 84px);
+    }
+
+    .work-header .section-heading {
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(30px, 3.8vw, 48px) clamp(24px, 3vw, 38px);
+      padding-top: 26px;
+    }
+
+    .work-card-slot {
+      position: relative;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-card-slot.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .work-tick-anchor {
+      position: absolute;
+      top: -30px;
+      right: 12px;
+      width: 34px;
+      height: 30px;
+      pointer-events: none;
+    }
+
+    .work-card {
+      position: relative;
+      display: block;
+      background: #ffffff;
+      padding: 12px 12px 18px;
+      border-radius: 3px;
+      box-shadow:
+        0 1px 2px rgba(22, 22, 26, 0.06),
+        0 14px 32px -12px rgba(22, 22, 26, 0.16);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease;
+    }
+
+    .work-card:hover,
+    .work-card:focus-visible {
+      transform: rotate(0deg) translateY(-8px) scale(1.015);
+      box-shadow:
+        0 4px 10px rgba(22, 22, 26, 0.08),
+        0 24px 44px -14px rgba(22, 22, 26, 0.24);
+      outline: none;
+      z-index: 4;
+    }
+
+    /* Translucent masking tape strip on top of each card */
+    .work-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 78px;
+      height: 22px;
+      transform: translateX(-50%) rotate(var(--tape-tilt, -1.5deg));
+      background: linear-gradient(180deg, rgba(235, 224, 198, 0.88), rgba(224, 211, 182, 0.78));
+      border-left: 1px dashed rgba(175, 162, 134, 0.35);
+      border-right: 1px dashed rgba(175, 162, 134, 0.35);
+      box-shadow: 0 2px 5px rgba(22, 22, 26, 0.09);
+      pointer-events: none;
+    }
+
+    .work-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      border-radius: 1px;
+      background: #e9e3d5;
+    }
+
+    .work-demo-tag {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .work-meta {
+      padding: 14px 4px 2px;
+    }
+
+    .work-name {
+      margin: 0 0 4px;
+      font-family: var(--font-hand);
+      font-size: 29px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .work-line {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: clamp(120px, 14vw, 180px);
+      padding-bottom: clamp(130px, 14vw, 190px);
+    }
+
+    .contact-heading {
+      margin: 0 auto 74px;
+      max-width: 720px;
+      font-size: clamp(44px, 6.2vw, 76px);
+      line-height: 1.04;
+    }
+
+    .contact-cta-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0 58px;
+    }
+
+    .contact-btn {
+      position: relative;
+      z-index: 2;
+      padding: 18px 34px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Wax seal pressed next to the heart */
+    .wax-seal {
+      position: absolute;
+      right: -162px;
+      top: 50%;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      transform: translateY(-50%) scale(1.3) rotate(-18deg);
+      opacity: 0;
+      filter: drop-shadow(4px 10px 12px rgba(22, 22, 26, 0.25));
+      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, filter 0.4s ease;
+    }
+
+    .wax-seal.is-stamped {
+      opacity: 1;
+      transform: translateY(-50%) scale(1) rotate(-7deg);
+      filter: drop-shadow(2px 4px 5px rgba(22, 22, 26, 0.28));
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 26px;
+    }
+
+    .contact-link {
+      font-family: var(--font-hand);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
+      position: relative;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-2px);
+      opacity: 0.8;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px clamp(22px, 5vw, 56px) 44px;
+      border-top: 1px solid rgba(22, 22, 26, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-rewind {
+      font-family: var(--font-hand);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--ink);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .footer-rewind:hover {
+      text-decoration: underline;
+    }
+
+    .contact-sep {
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-height: 820px) and (min-width: 721px) {
+      .hero {
+        padding: 76px 20px 72px;
+      }
+      .hero-word-wrap {
+        width: min(740px, 76vw);
+        margin-bottom: 6px;
+      }
+      .hero-headline {
+        margin: 0 0 8px;
+        font-size: clamp(30px, 3.8vw, 44px);
+      }
+      .hero-subline {
+        margin: 0 0 18px;
+      }
+      .hero-hint {
+        bottom: 16px;
+      }
+      .bottle-dock {
+        bottom: 20px;
+      }
+      .bottle-btn {
+        width: 82px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bottle-btn {
+        width: 84px;
+      }
+      .wax-seal {
+        right: -144px;
+        width: 58px;
+        height: 58px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 84px 16px 168px;
+      }
+      .hero-hi {
+        margin-bottom: -4px;
+      }
+      .hero-hint {
+        bottom: 16px;
+        font-size: 15.5px;
+      }
+      .bottle-dock {
+        right: 16px;
+        bottom: 72px;
+      }
+      .contact-sep {
+        display: none;
+      }
+      .bottle-note {
+        margin-bottom: 42px;
+        margin-right: -10px;
+      }
+      .bottle-note span {
+        font-size: 18px;
+      }
+      .bottle-btn {
+        width: 72px;
+      }
+      .bottle-swatch-label {
+        font-size: 9px;
+        bottom: -16px;
+      }
+      .step,
+      .step:nth-child(even) {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        margin-left: 0;
+        gap: 18px;
+      }
+      .step-body,
+      .step:nth-child(even) .step-body {
+        flex-direction: row;
+        text-align: left;
+      }
+      .step:nth-child(even) .step-line {
+        margin-left: 0;
+      }
+      .step-icon-box {
+        width: 120px;
+        height: 104px;
+        margin-left: 68px;
+      }
+      .work-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+      .contact-cta-stage {
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 72px;
+      }
+      .wax-seal {
+        position: static;
+        transform: scale(1.25) rotate(-14deg);
+        margin-top: 4px;
+      }
+      .wax-seal.is-stamped {
+        transform: scale(1) rotate(-7deg);
+      }
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ===== Reduced Motion ===== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #pen-wrap, #ink-drop { display: none !important; }
+      .site-nav,
+      .hero-stagger,
+      .fade-reveal,
+      .work-card-slot,
+      .write-char {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+      .hero-hint {
+        transform: translateX(-50%) !important;
+      }
+      .wax-seal {
+        opacity: 1 !important;
+        transform: translateY(-50%) scale(1) rotate(-7deg) !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Subtle paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Fixed navigation bar -->
+  <header class="site-nav" id="site-nav">
+    <a href="#top" class="nav-logo" aria-label="saransh home">
+      <!-- Custom calligraphic "Saransh Y" signature (from assets/logo.svg) -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="60 -40 660 440" fill="none" stroke="var(--ink)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g transform="skewX(-16) translate(56 0)">
+          <path d="M234 46 C 166 22, 100 66, 118 114 C 136 160, 224 154, 206 206 C 188 248, 106 242, 88 202 C 122 182, 178 188, 228 172 C 266 160, 312 156, 356 170 C 402 184, 446 154, 476 172 C 498 184, 514 96, 536 52 C 520 116, 502 174, 524 186 C 542 196, 560 176, 574 166" />
+          <path d="M608 110 L 634 176 L 682 104 C 662 174, 636 248, 608 276 C 590 294, 568 282, 582 256 C 596 230, 648 202, 700 184" />
+          <path d="M102 258 C 254 236, 422 222, 582 216" />
+        </g>
+      </svg>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="btn-pill btn-primary btn-nav">Let's talk ↗</a>
+  </header>
+
+  <div class="page-shell" id="page-shell">
+    <!-- Full-document SVG ink layer (scroll writing) -->
+    <svg id="ink-layer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <main>
+      <!-- ===== HERO ===== -->
+      <section class="hero" id="hero">
+        <canvas id="doodle-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-inner">
+          <p class="hero-hi write-target" id="hero-hi"></p>
+          <div class="hero-word-wrap">
+            <canvas id="hero-canvas" role="img" aria-label="portfolio, handwritten"></canvas>
+          </div>
+          <h1 class="hero-headline hero-stagger" id="hero-headline"></h1>
+          <p class="hero-subline hero-stagger" id="hero-subline"></p>
+          <div class="hero-actions hero-stagger" id="hero-actions">
+            <a href="#work" class="btn-pill btn-primary">See my work</a>
+            <a href="#contact" class="btn-pill btn-ghost">Let's talk ↗</a>
+          </div>
+        </div>
+
+        <p class="hero-hint hero-stagger" id="hero-hint">
+          <span class="hint-pointer">psst… draw anywhere up here, then scroll. the pen keeps going ✎</span>
+          <span class="hint-touch">scroll down. the pen keeps writing ✎</span>
+        </p>
+
+        <!-- Ink Bottle Dock -->
+        <div class="bottle-dock">
+          <button type="button" class="clear-doodle" id="clear-doodle" aria-label="Clear hero doodle">clear ✕</button>
+          <div class="bottle-note" aria-hidden="true">
+            <span>dip me</span>
+            <svg viewBox="0 0 36 22" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4 C 14 4, 24 8, 31 18" />
+              <path d="M25 17 L 31 18 L 32 12" />
+            </svg>
+          </div>
+          <button type="button" class="bottle-btn" id="bottle-btn" aria-label="Dip pen in ink bottle to change ink colour">
+            <img id="bottle-img" src="assets/props/bottle.png" alt="" draggable="false" />
+            <!-- Dip ripple ring aligned to points.json bottle.inkSurface -->
+            <svg class="bottle-overlay" id="bottle-overlay" viewBox="0 0 264 323" aria-hidden="true">
+              <ellipse class="ink-ripple" id="bottle-ripple-1" cx="128" cy="68" rx="4" ry="1.2" />
+              <ellipse class="ink-ripple" id="bottle-ripple-2" cx="128" cy="68" rx="4" ry="1.2" />
+            </svg>
+            <span class="bottle-swatch-label" id="bottle-label">vermilion</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ===== -->
+      <section class="section" id="about">
+        <div class="about-grid">
+          <p class="kicker fade-reveal" data-group="about">ABOUT ME</p>
+          <h2 class="section-heading write-target" id="about-heading"></h2>
+          <p class="about-text fade-reveal" id="about-text" data-group="about"></p>
+          <ul class="skills-list fade-reveal" id="skills-list" data-group="about"></ul>
+        </div>
+      </section>
+
+      <!-- ===== PROCESS ===== -->
+      <section class="section" id="process">
+        <div class="process-header">
+          <p class="kicker fade-reveal" data-group="process">HOW I BUILD</p>
+          <h2 class="section-heading write-target" id="process-heading">Talk, sketch, build, launch.</h2>
+        </div>
+        <div class="steps-list" id="steps-list"></div>
+      </section>
+
+      <!-- ===== WORK ===== -->
+      <section class="section" id="work">
+        <div class="work-header">
+          <p class="kicker fade-reveal" data-group="work">SELECTED WORK</p>
+          <h2 class="section-heading write-target" id="work-heading">Things I've made.</h2>
+        </div>
+        <div class="work-grid" id="work-grid"></div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section class="section contact-section" id="contact">
+        <p class="kicker fade-reveal" data-group="contact">CONTACT</p>
+        <h2 class="contact-heading write-target" id="contact-heading">Let's make something people want to touch.</h2>
+        <div class="contact-cta-stage" id="contact-cta-stage">
+          <a class="btn-pill btn-primary contact-btn" id="contact-btn" href="#"></a>
+          <img src="assets/props/seal.png" alt="Pressed red wax seal" class="wax-seal" id="wax-seal" draggable="false" />
+        </div>
+        <div class="contact-links fade-reveal" data-group="contact-links" id="contact-links"></div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer" id="site-footer">
+      <span id="footer-copy"></span>
+      <button type="button" class="footer-rewind" id="footer-rewind">scroll back up, the pen rewinds ↑</button>
+    </footer>
+  </div>
+
+  <!-- Live ink drop & floating photo-real fountain pen -->
+  <div id="ink-drop" aria-hidden="true"></div>
+  <div id="pen-wrap" aria-hidden="true">
+    <img id="pen-img" src="assets/props/pen.png" alt="" draggable="false" />
+  </div>
+
+  <script>
+    /* =====================================================================
+       01 / PERSONAL CONTENT (edit everything here)
+       ===================================================================== */
+    const ME = {
+      name: "saransh",
+      role: "developer, builder & UI designer",
+      headline: "Build things to solve problems.",
+      subline: "B.Tech CSE student in Bengaluru and co-founder at FitSura — building 3D browser games, AI workflows, and motion-first web interfaces.",
+      aboutHeading: "Part engineer, part designer, always shipping.",
+      about: "I'm Saransh Yadav, a second-year B.Tech CSE student in Bengaluru and co-founder at FitSura. I build interactive web apps, 3D browser games, and AI-powered tools with a focus on sharp UI and motion. Off the keyboard, I'm a 2026 inter-college SIH winner, a national-level badminton player, and a district-level volleyball player.",
+      email: "saranshh.yadav@gmail.com",
+      instagram: "https://www.instagram.com/saranshh.yadav/",
+      instagramHandle: "@saranshh.yadav",
+    };
+
+    const SKILLS = [
+      "Interactive websites",
+      "Full-stack web apps",
+      "3D browser games",
+      "AI workflows",
+      "UI/UX design",
+      "Motion engineering",
+      "Design systems",
+    ];
+
+    const STEPS = [
+      { title: "Talk",   line: "Understand the problem clearly before writing a line of code.", icon: "talk" },
+      { title: "Sketch", line: "Map the layout, user flow, and motion direction in Figma.", icon: "sketch" },
+      { title: "Build",  line: "Ship clean React, TypeScript, WebGL, and backend systems fast.", icon: "build" },
+      { title: "Launch", line: "Polish details, deploy live, and iterate from real feedback.", icon: "launch" },
+    ];
+
+    const WORK = [
+      {
+        id: "race-for-real",
+        name: "Race For Real",
+        link: "https://race-for-real.saranshh-yadav.workers.dev",
+        line: "A 3D browser racing game with onboard, rain, and circuit camera cuts.",
+        image: "assets/work/race-for-real.jpg",
+        demo: false,
+      },
+      {
+        id: "real-fly-hit",
+        name: "Real-fly-hit",
+        link: "https://real-fly-hit-seven.vercel.app",
+        line: "A 3D WebGL air-racing game featuring F-14 Tomcat runway acceleration.",
+        image: "assets/work/real-fly-hit.jpg",
+        demo: false,
+      },
+      {
+        id: "running-irl",
+        name: "running-IRL",
+        link: "https://running-irl.vercel.app",
+        line: "A 3D Ridge Relay runner built for fast browser gameplay loops.",
+        image: "assets/work/running-irl.jpg",
+        demo: false,
+      },
+      {
+        id: "signalx",
+        name: "SignalX-Hackathon",
+        link: "https://signal-x-hackathon.vercel.app",
+        line: "A real-time AI startup intelligence platform built during a hackathon sprint.",
+        image: "assets/work/signalx.jpg",
+        demo: false,
+      },
+      {
+        id: "resumeos",
+        name: "ResumeOS",
+        link: "https://resume-os-six.vercel.app",
+        line: "An AI-assisted career and résumé workspace with a clean light-theme UI.",
+        image: "assets/work/resumeos.jpg",
+        demo: false,
+      },
+      {
+        id: "design-vault",
+        name: "Design & UI Vault",
+        link: "https://www.behance.net/saranshyadav13",
+        line: "UI/UX design systems, branding concepts, visual explorations, and creative work.",
+        image: "assets/work/design-vault.jpg",
+        demo: false,
+      },
+    ];
+
+    /* Inlined from assets/props/points.json so file:// works without fetch() */
+    const POINTS = {
+      pen: {
+        width: 311,
+        height: 406,
+        nibTip: { x: 6, y: 400 },
+        angleDeg: 36.52,
+        lengthPx: 483.2,
+      },
+      cap: { width: 224, height: 274 },
+      bottle: {
+        width: 264,
+        height: 323,
+        mouth: { cx: 129, cy: 43, rx: 57, ry: 28 },
+        inkSurface: { cx: 128, cy: 68, rx: 40, ry: 10 },
+      },
+      seal: { width: 262, height: 262 },
+    };
+
+    /* Ink cycle (starts on vermilion #ff4d2e matching the uploaded bottle!) */
+    const INK_PALETTE = [
+      { name: "vermilion",  hex: "#ff4d2e", bottle: "assets/props/bottle.png" },
+      { name: "blue-black", hex: "#1b2560", bottle: "assets/props/bottle-blue-black.png" },
+      { name: "cobalt",     hex: "#2343c4", bottle: "assets/props/bottle-cobalt.png" },
+      { name: "emerald",    hex: "#1f6f54", bottle: "assets/props/bottle-emerald.png" },
+    ];
+
+    const STEP_ICONS = {
+      talk: [
+        "M20 18 L50 18",
+        "M20 27 L40 27",
+        "M8 10 Q8 4 14 4 L56 4 Q62 4 62 10 L62 34 Q62 40 56 40 L28 40 L16 52 L18 40 L14 40 Q8 40 8 34 Z",
+      ],
+      sketch: [
+        "M10 50 L14 36 L46 4 L58 16 L26 48 Z",
+        "M40 10 L52 22",
+        "M34 57 C44 50 54 60 66 52",
+      ],
+      build: [
+        "M10 8 L60 8 L60 42 L10 42 Z",
+        "M3 50 L67 50",
+        "M26 18 L18 25 L26 32",
+        "M44 18 L52 25 L44 32",
+        "M38 16 L32 34",
+      ],
+      launch: [
+        "M35 4 C48 14 50 30 44 42 L26 42 C20 30 22 14 35 4 Z",
+        "M40 22 A5 5 0 1 1 30 22 A5 5 0 1 1 40 22",
+        "M26 34 L16 44 L26 44",
+        "M44 34 L54 44 L44 44",
+        "M30 48 L28 56",
+        "M35 48 L35 58",
+        "M40 48 L42 56",
+      ],
+    };
+
+    /* =====================================================================
+       02 / STATE & HELPERS
+       ===================================================================== */
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const IS_COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    let inkIndex = 0;
+    try {
+      const saved = localStorage.getItem("ink-portfolio-color");
+      const found = INK_PALETTE.findIndex((c) => c.hex === saved || c.name === saved);
+      if (found >= 0) inkIndex = found;
+    } catch (_) {}
+
+    let INK = INK_PALETTE[inkIndex].hex;
+
+    function clamp(v, lo, hi) {
+      return v < lo ? lo : v > hi ? hi : v;
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+    }
+
+    function easeInOutQuad(t) {
+      t = clamp(t, 0, 1);
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      return el;
+    }
+
+    // Preload tinted bottle sprites cleanly
+    INK_PALETTE.forEach((p) => { const im = new Image(); im.src = p.bottle; });
+
+    function applyBottleInkColor() {
+      const item = INK_PALETTE[inkIndex];
+      document.documentElement.style.setProperty("--ink", item.hex);
+      const bImg = document.getElementById("bottle-img");
+      const label = document.getElementById("bottle-label");
+      if (bImg && bImg.getAttribute("src") !== item.bottle) bImg.src = item.bottle;
+      if (label) label.textContent = item.name;
+    }
+
+    /* =====================================================================
+       03 / DOM HYDRATION FROM ME / SKILLS / STEPS / WORK
+       ===================================================================== */
+    const heroHiEl = document.getElementById("hero-hi");
+    const heroHeadlineEl = document.getElementById("hero-headline");
+    const heroSublineEl = document.getElementById("hero-subline");
+    const aboutHeadingEl = document.getElementById("about-heading");
+    const aboutTextEl = document.getElementById("about-text");
+    const skillsListEl = document.getElementById("skills-list");
+    const stepsListEl = document.getElementById("steps-list");
+    const workGridEl = document.getElementById("work-grid");
+    const contactBtnEl = document.getElementById("contact-btn");
+    const contactLinksEl = document.getElementById("contact-links");
+    const footerCopyEl = document.getElementById("footer-copy");
+
+    heroHiEl.textContent = `hi, i'm ${ME.name}`;
+    // Italicize "solve" (or the second-to-last word) in the serif headline
+    const headlineWords = ME.headline.split(" ");
+    const italicIdx = headlineWords.findIndex((w) => /^solve/i.test(w));
+    const chosenItalic = italicIdx >= 0 ? italicIdx : Math.max(0, headlineWords.length - 2);
+    heroHeadlineEl.innerHTML = headlineWords
+      .map((w, i) => (i === chosenItalic ? `<em>${w}</em>` : w))
+      .join(" ");
+    heroSublineEl.textContent = ME.subline;
+
+    aboutHeadingEl.textContent = ME.aboutHeading;
+    aboutTextEl.textContent = ME.about;
+    skillsListEl.innerHTML = SKILLS.map((s) => `<li>${s}</li>`).join("");
+
+    // Render 4 process steps
+    STEPS.forEach((step, idx) => {
+      const el = document.createElement("article");
+      el.className = "step";
+      el.dataset.stepIndex = idx;
+      el.innerHTML = `
+        <div class="step-body">
+          <div class="step-num-wrap" data-role="num-wrap">
+            <span class="step-num">${idx + 1}</span>
+          </div>
+          <div class="step-copy">
+            <h3 class="step-title write-target" data-role="title">${step.title}</h3>
+            <p class="step-line fade-reveal" data-role="line">${step.line}</p>
+          </div>
+        </div>
+        <div class="step-icon-box" data-role="icon-box" data-icon="${step.icon}" aria-hidden="true"></div>
+      `;
+      stepsListEl.appendChild(el);
+    });
+
+    // Render work cards
+    const cardTilts = [-1.6, 1.2, -0.6, 1.1, -1.3, 0.8];
+    const tapeTilts = [-2.2, 1.6, -0.9, 2.0, -1.4, 1.2];
+    WORK.forEach((item, idx) => {
+      const slot = document.createElement("div");
+      slot.className = "work-card-slot";
+      slot.dataset.workIndex = idx;
+      const hasLink = item.link && item.link !== "none";
+      const tag = hasLink ? "a" : "div";
+      const hrefAttr = hasLink ? `href="${item.link}" target="_blank" rel="noopener noreferrer"` : "";
+      slot.innerHTML = `
+        <span class="work-tick-anchor" data-role="tick" aria-hidden="true"></span>
+        <${tag} class="work-card" ${hrefAttr} style="--tilt:${cardTilts[idx % cardTilts.length]}deg; --tape-tilt:${tapeTilts[idx % tapeTilts.length]}deg;">
+          <span class="work-tape" aria-hidden="true"></span>
+          <img class="work-thumb" src="${item.image}" alt="${item.name}" decoding="async" />
+          ${item.demo ? '<span class="work-demo-tag">DEMO</span>' : ""}
+          <div class="work-meta">
+            <h3 class="work-name">${item.name}</h3>
+            <p class="work-line">${item.line}</p>
+          </div>
+        </${tag}>
+      `;
+      workGridEl.appendChild(slot);
+    });
+
+    // Contact & footer
+    const mailHref = `mailto:${ME.email}?subject=${encodeURIComponent(`Hi ${ME.name} 👋`)}`;
+    contactBtnEl.href = mailHref;
+    contactBtnEl.textContent = `say hi to ${ME.name} ↗`;
+    contactLinksEl.innerHTML = `
+      <a class="contact-link" href="${ME.instagram}" target="_blank" rel="noopener noreferrer">${ME.instagramHandle}</a>
+      <span class="contact-sep" aria-hidden="true">·</span>
+      <a class="contact-link" href="${mailHref}">${ME.email}</a>
+    `;
+    footerCopyEl.textContent = `© ${ME.name} · written by hand, built with Claude Code and Higgsfield`;
+
+    applyBottleInkColor();
+
+    /* Split every .write-target into word-grouped character spans (accessible) */
+    function splitTextIntoChars(el) {
+      const text = el.textContent.trim();
+      el.setAttribute("aria-label", text);
+      el.innerHTML = "";
+      const spans = [];
+      const tokens = text.split(/(\s+)/);
+      tokens.forEach((tok) => {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) {
+          const space = document.createElement("span");
+          space.textContent = " ";
+          space.className = "write-space";
+          el.appendChild(space);
+        } else {
+          const word = document.createElement("span");
+          word.className = "write-word";
+          word.setAttribute("aria-hidden", "true");
+          for (const ch of tok) {
+            const sp = document.createElement("span");
+            sp.className = "write-char";
+            sp.textContent = ch;
+            word.appendChild(sp);
+            spans.push(sp);
+          }
+          el.appendChild(word);
+        }
+      });
+      el._charSpans = spans;
+      return spans;
+    }
+
+    const writeTargets = [
+      heroHiEl,
+      aboutHeadingEl,
+      document.getElementById("process-heading"),
+      document.getElementById("work-heading"),
+      document.getElementById("contact-heading"),
+      ...document.querySelectorAll('[data-role="title"]'),
+    ];
+    writeTargets.forEach(splitTextIntoChars);
+
+    /* =====================================================================
+       04 / HERO HANDWRITING: "portfolio" WITH ITALIC FOUNTAIN-PEN NIB
+       ===================================================================== */
+    const STROKE_DATA = {
+      main: "14,212 40,190 62,140 72,116 69,170 64,232 59,284 66,236 71,176 76,146 96,122 122,119 137,142 131,176 107,197 80,192 98,202 130,200 160,178 180,126 160,121 148,150 154,189 178,203 202,189 208,152 196,124 181,122 195,131 222,124 240,106 246,126 263,117 268,146 266,200 284,196 302,166 316,96 322,44 316,108 313,170 319,198 340,202 358,182 376,128 394,62 392,38 378,42 371,84 369,152 366,222 360,282 374,270 381,236 386,206 404,199 426,182 446,124 426,122 414,150 419,189 442,203 465,189 470,152 459,124 445,122 459,131 486,124 506,96 526,56 528,36 515,36 505,66 502,126 502,182 510,200 530,200 548,180 560,148 566,120 564,162 566,196 584,203 604,186 622,124 602,121 590,150 595,189 618,203 641,189 646,152 635,124 621,122 636,130 668,124 700,112",
+      cross: "296,96 318,92 343,90",
+      dot: "563,85 566,90 569,95",
+      swoosh: "700,112 726,140 724,180 706,224 640,248 480,258 300,256 150,250 70,244",
+    };
+
+    function parsePoints(str) {
+      return str.trim().split(/\s+/).map((pair) => {
+        const [x, y] = pair.split(",").map(Number);
+        return { x, y };
+      });
+    }
+
+    function catmullRomSample(pts, stepPx = 1.1) {
+      if (pts.length < 2) return pts.slice();
+      const out = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[Math.max(0, i - 1)];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[Math.min(pts.length - 1, i + 2)];
+        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        const steps = Math.max(4, Math.ceil(dist / stepPx));
+        for (let s = 0; s < steps; s++) {
+          const t = s / steps;
+          const t2 = t * t;
+          const t3 = t2 * t;
+          const x = 0.5 * (
+            2 * p1.x +
+            (-p0.x + p2.x) * t +
+            (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 +
+            (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3
+          );
+          const y = 0.5 * (
+            2 * p1.y +
+            (-p0.y + p2.y) * t +
+            (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 +
+            (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3
+          );
+          out.push({ x, y });
+        }
+      }
+      out.push(pts[pts.length - 1]);
+
+      // Compute cost-weighted timeline (slow down on tight curves like real hands)
+      let totalCost = 0;
+      const timed = out.map((p, i) => {
+        if (i === 0) return { x: p.x, y: p.y, c: 0 };
+        const prev = out[i - 1];
+        const segLen = Math.hypot(p.x - prev.x, p.y - prev.y);
+        let turn = 0;
+        if (i >= 2) {
+          const pp = out[i - 2];
+          const a1 = Math.atan2(prev.y - pp.y, prev.x - pp.x);
+          const a2 = Math.atan2(p.y - prev.y, p.x - prev.x);
+          let da = Math.abs(a2 - a1);
+          if (da > Math.PI) da = Math.PI * 2 - da;
+          turn = da;
+        }
+        totalCost += segLen * (1 + turn * 9);
+        return { x: p.x, y: p.y, c: totalCost };
+      });
+      timed.totalCost = totalCost || 1;
+      return timed;
+    }
+
+    const heroStrokes = [
+      { key: "main",   pts: catmullRomSample(parsePoints(STROKE_DATA.main), 1.0),   nib: 13, blobs: true,  dur: 3.30, color: null },
+      { key: "cross",  pts: catmullRomSample(parsePoints(STROKE_DATA.cross), 1.0),  nib: 10, blobs: true,  dur: 0.35, color: null },
+      { key: "dot",    pts: catmullRomSample(parsePoints(STROKE_DATA.dot), 1.0),    nib: 11, blobs: false, dur: 0.12, color: null },
+      { key: "swoosh", pts: catmullRomSample(parsePoints(STROKE_DATA.swoosh), 1.2), nib: 5,  blobs: true,  dur: 1.00, color: null },
+    ];
+
+    const NIB_ANGLE = -Math.PI / 4; // -45 deg italic nib
+    const NIB_UX = Math.cos(NIB_ANGLE);
+    const NIB_UY = Math.sin(NIB_ANGLE);
+
+    function drawNibSegment(ctx, a, b, nibWidth, color) {
+      const half = nibWidth * 0.5;
+      const nx = NIB_UX * half;
+      const ny = NIB_UY * half;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(a.x + nx, a.y + ny);
+      ctx.lineTo(b.x + nx, b.y + ny);
+      ctx.lineTo(b.x - nx, b.y - ny);
+      ctx.lineTo(a.x - nx, a.y - ny);
+      ctx.closePath();
+      ctx.fill();
+
+      // Hairline spine so ultra-thin strokes along the nib angle never vanish
+      ctx.strokeStyle = color;
+      ctx.lineWidth = Math.min(1.6, nibWidth * 0.35);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+
+    function drawNibBlob(ctx, p, radius, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function getStrokePointAtCost(stroke, progress) {
+      const target = clamp(progress, 0, 1) * stroke.pts.totalCost;
+      const pts = stroke.pts;
+      let lo = 0, hi = pts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid].c < target) lo = mid + 1;
+        else hi = mid;
+      }
+      return { idx: lo, pt: pts[lo] };
+    }
+
+    const heroCanvas = document.getElementById("hero-canvas");
+    const heroCtx = heroCanvas.getContext("2d");
+    let heroScale = 1;
+    let heroProgress = [0, 0, 0, 0];
+
+    function sizeHeroCanvas() {
+      const rect = heroCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+      heroCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+      heroScale = rect.width / 760;
+      heroCtx.setTransform(dpr * heroScale, 0, 0, dpr * heroScale, 0, 0);
+      renderHeroCanvas();
+    }
+
+    function renderHeroCanvas() {
+      heroCtx.save();
+      heroCtx.setTransform(1, 0, 0, 1, 0, 0);
+      heroCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+      heroCtx.restore();
+
+      heroStrokes.forEach((stroke, sIdx) => {
+        const p = heroProgress[sIdx];
+        if (p <= 0.0001) return;
+        if (!stroke.color) stroke.color = INK;
+        const { idx } = getStrokePointAtCost(stroke, p);
+        if (stroke.blobs && idx >= 0) {
+          drawNibBlob(heroCtx, stroke.pts[0], stroke.nib * 0.32, stroke.color);
+        }
+        for (let i = 1; i <= idx; i++) {
+          drawNibSegment(heroCtx, stroke.pts[i - 1], stroke.pts[i], stroke.nib, stroke.color);
+        }
+        if (stroke.blobs && p >= 0.995) {
+          drawNibBlob(heroCtx, stroke.pts[stroke.pts.length - 1], stroke.nib * 0.22, stroke.color);
+        }
+      });
+    }
+
+    function heroBoxToViewport(pt) {
+      const rect = heroCanvas.getBoundingClientRect();
+      return {
+        x: rect.left + (pt.x / 760) * rect.width,
+        y: rect.top + (pt.y / 300) * rect.height,
+      };
+    }
+
+    function heroBoxToDoc(pt) {
+      const vp = heroBoxToViewport(pt);
+      return { x: vp.x + window.scrollX, y: vp.y + window.scrollY };
+    }
+
+    /* =====================================================================
+       05 / FOUNTAIN PEN CONTROLLER (nib-locked, velocity tilt, lift shadow)
+       ===================================================================== */
+    const penWrap = document.getElementById("pen-wrap");
+    const inkDropEl = document.getElementById("ink-drop");
+
+    const penState = {
+      x: window.innerWidth + 180,
+      y: 220,
+      tx: window.innerWidth + 180,
+      ty: 220,
+      vx: 0,
+      tilt: 0,
+      lift: 1,
+      targetLift: 1,
+      extraArcLift: 0,
+      targetArcLift: 0,
+      active: false,
+      widthPx: 184,
+      heightPx: 240,
+      nibOffsetX: 0,
+      nibOffsetY: 0,
+    };
+
+    function sizePen() {
+      const vw = window.innerWidth;
+      const targetH = vw <= 640 ? 150 : vw <= 1024 ? 190 : 240;
+      const ratio = POINTS.pen.width / POINTS.pen.height;
+      penState.heightPx = targetH;
+      penState.widthPx = targetH * ratio;
+      penState.nibOffsetX = (POINTS.pen.nibTip.x / POINTS.pen.width) * penState.widthPx;
+      penState.nibOffsetY = (POINTS.pen.nibTip.y / POINTS.pen.height) * penState.heightPx;
+      penWrap.style.width = `${penState.widthPx.toFixed(1)}px`;
+      penWrap.style.height = `${penState.heightPx.toFixed(1)}px`;
+      penWrap.style.transformOrigin = `${penState.nibOffsetX.toFixed(2)}px ${penState.nibOffsetY.toFixed(2)}px`;
+    }
+
+    function setPenTarget(x, y, lift = 0, arcLift = 0, instant = false) {
+      penState.tx = x;
+      penState.ty = y;
+      penState.targetLift = clamp(lift, 0, 1);
+      penState.targetArcLift = arcLift;
+      penState.active = true;
+      if (instant) {
+        penState.x = x;
+        penState.y = y;
+        penState.lift = penState.targetLift;
+        penState.extraArcLift = arcLift;
+        penState.vx = 0;
+        penState.tilt = 0;
+      }
+    }
+
+    function updatePenFrame() {
+      if (REDUCED_MOTION) return;
+      const dx = penState.tx - penState.x;
+      const dy = penState.ty - penState.y;
+      // Move 55% of the way to target each frame so it feels like a real hand
+      penState.x += dx * 0.55;
+      penState.y += dy * 0.55;
+      penState.vx = lerp(penState.vx, dx * 0.55, 0.35);
+      const targetTilt = clamp(penState.vx * 0.42, -9, 9);
+      penState.tilt = lerp(penState.tilt, targetTilt, 0.28);
+      penState.lift = lerp(penState.lift, penState.targetLift, 0.28);
+      penState.extraArcLift = lerp(penState.extraArcLift, penState.targetArcLift, 0.32);
+
+      const liftY = penState.lift * 12 + penState.extraArcLift;
+      const scale = 1 + penState.lift * 0.045 + Math.min(0.06, penState.extraArcLift * 0.002);
+      const px = penState.x - penState.nibOffsetX;
+      const py = penState.y - penState.nibOffsetY - liftY;
+
+      penWrap.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) rotate(${penState.tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+
+      // Dynamic shadow driven by lift (0 = pressed tight & dark, 1 = lifted far & soft)
+      const sx = lerp(1, 11, penState.lift) + penState.extraArcLift * 0.2;
+      const sy = lerp(3, 18, penState.lift) + penState.extraArcLift * 0.35;
+      const sb = lerp(2, 14, penState.lift) + penState.extraArcLift * 0.25;
+      const sa = lerp(0.32, 0.14, penState.lift);
+      penWrap.style.filter = `drop-shadow(${sx.toFixed(1)}px ${sy.toFixed(1)}px ${sb.toFixed(1)}px rgba(22, 22, 26, ${sa.toFixed(2)}))`;
+
+      if (penState.active) penWrap.classList.add("is-active");
+    }
+
+    /* =====================================================================
+       06 / TEXT-WRITING CURSIVE LOOP MATH (shared by intro & scroll)
+       ===================================================================== */
+    function measureWrittenText(el) {
+      const spans = el._charSpans || [];
+      if (!spans.length) return { lines: [], totalLength: 0, startPt: { x: 0, y: 0 } };
+      const sx = window.scrollX;
+      const sy = window.scrollY;
+      const rawLines = [];
+
+      spans.forEach((sp) => {
+        const r = sp.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        const midY = r.top + sy + r.height * 0.5;
+        let line = rawLines.find((l) => Math.abs(l.midY - midY) < Math.max(14, r.height * 0.55));
+        if (!line) {
+          line = { midY, left: Infinity, right: -Infinity, height: r.height, items: [] };
+          rawLines.push(line);
+        }
+        const left = r.left + sx;
+        const right = r.right + sx;
+        line.left = Math.min(line.left, left);
+        line.right = Math.max(line.right, right);
+        line.height = Math.max(line.height, r.height);
+        line.items.push({ span: sp, cx: left + r.width * 0.5, right });
+      });
+
+      rawLines.sort((a, b) => a.midY - b.midY);
+      let cursor = 0;
+      rawLines.forEach((l) => {
+        l.width = Math.max(1, l.right - l.left);
+        l.dStart = cursor;
+        cursor += l.width;
+        l.dEnd = cursor;
+      });
+      const first = rawLines[0];
+      return {
+        lines: rawLines,
+        totalLength: cursor,
+        startPt: { x: first.left, y: first.midY },
+        endPt: { x: rawLines[rawLines.length - 1].right, y: rawLines[rawLines.length - 1].midY },
+      };
+    }
+
+    function applyWriteProgress(el, layout, progress, color) {
+      if (!layout || !layout.lines.length) return { x: 0, y: 0, lift: 1 };
+      const dist = clamp(progress, 0, 1) * layout.totalLength;
+      if (progress > 0.001 && color) {
+        el.style.color = color;
+      }
+      let penPt = layout.startPt;
+      let lift = 0;
+
+      layout.lines.forEach((line, lIdx) => {
+        const lineD = clamp(dist - line.dStart, 0, line.width);
+        const r = Math.max(3, line.height * 0.13);
+        const activeOnThisLine =
+          (dist >= line.dStart && dist <= line.dEnd) ||
+          (lIdx === layout.lines.length - 1 && dist >= line.dEnd);
+
+        if (activeOnThisLine) {
+          const theta = lineD / (1.15 * r);
+          penPt = {
+            x: line.left + lineD - 0.45 * r * Math.sin(theta),
+            y: line.midY + r * Math.cos(theta) - 0.3 * r,
+          };
+          lift = progress >= 1 ? 1 : 0;
+        }
+
+        // Between lines, fade softly; reveal each span when pen crosses its centre
+        line.items.forEach((it) => {
+          const centerOffset = it.cx - line.left;
+          const charDist = line.dStart + centerOffset;
+          const reveal = clamp((dist - (charDist - 12)) / 24, 0, 1);
+          const sp = it.span;
+          sp.style.opacity = reveal.toFixed(3);
+          const blurPx = (1 - reveal) * 1.5;
+          const risePx = (1 - reveal) * 3;
+          sp.style.filter = blurPx < 0.04 ? "none" : `blur(${blurPx.toFixed(2)}px)`;
+          sp.style.transform = risePx < 0.05 ? "none" : `translateY(${risePx.toFixed(2)}px)`;
+        });
+      });
+
+      return { x: penPt.x, y: penPt.y, lift };
+    }
+
+    /* =====================================================================
+       07 / SCROLL-DRIVEN CONTINUOUS SVG INK ENGINE
+       ===================================================================== */
+    const inkLayer = document.getElementById("ink-layer");
+    let pieces = [];
+    let lastVEnd = 100;
+    let currentV = 0;
+    let heroLayout = null;
+    let heroSwooshEndDoc = { x: 0, y: 0 };
+
+    function pointsToSmoothSvgPath(pts) {
+      if (pts.length < 2) return "";
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      if (pts.length === 2) {
+        return d + ` L ${pts[1].x.toFixed(1)} ${pts[1].y.toFixed(1)}`;
+      }
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[Math.max(0, i - 1)];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[Math.min(pts.length - 1, i + 2)];
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    /* Hand-drawn swaying thread connecting from (x1,y1) -> (x2,y2), with optional margin detour waypoints so ink never strikes through text */
+    function buildThreadPath(p1, p2, seed = 1, via = []) {
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const dist = Math.hypot(dx, dy);
+      const swayDir = seed % 2 === 0 ? 1 : -1;
+      const swayAmt = Math.min(70, Math.max(24, Math.abs(dy) * 0.14));
+      const pts = [{ x: p1.x, y: p1.y }, ...via];
+
+      if (via.length === 0 && dist > 260 && dy > 140) {
+        // Add a graceful middle sway and one little loop-de-loop
+        const q1x = lerp(p1.x, p2.x, 0.25) + swayDir * swayAmt;
+        const q1y = lerp(p1.y, p2.y, 0.24);
+        const midX = lerp(p1.x, p2.x, 0.5) - swayDir * (swayAmt * 0.45);
+        const midY = lerp(p1.y, p2.y, 0.5);
+        const lr = 18;
+        pts.push({ x: q1x, y: q1y });
+        pts.push({ x: midX - lr * swayDir, y: midY - lr * 0.55 });
+        pts.push({ x: midX, y: midY - lr * 1.15 });
+        pts.push({ x: midX + lr * swayDir * 1.05, y: midY - lr * 0.45 });
+        pts.push({ x: midX + lr * swayDir * 0.25, y: midY + lr * 0.72 });
+        pts.push({ x: midX - lr * swayDir * 0.5, y: midY + lr * 0.28 });
+        // Approach target from the left
+        const entryX = Math.max(18, p2.x - 52);
+        const entryY = p2.y - Math.min(28, dy * 0.14);
+        pts.push({ x: entryX, y: entryY });
+      } else if (via.length > 0) {
+        const last = via[via.length - 1];
+        const vdy = p2.y - last.y;
+        if (Math.hypot(p2.x - last.x, vdy) > 220 && vdy > 110) {
+          const midX = lerp(last.x, p2.x, 0.52) - swayDir * 36;
+          const midY = lerp(last.y, p2.y, 0.52);
+          const lr = 16;
+          pts.push({ x: midX - lr * swayDir, y: midY - lr * 0.55 });
+          pts.push({ x: midX, y: midY - lr * 1.1 });
+          pts.push({ x: midX + lr * swayDir, y: midY - lr * 0.4 });
+          pts.push({ x: midX + lr * swayDir * 0.2, y: midY + lr * 0.65 });
+          pts.push({ x: midX - lr * swayDir * 0.45, y: midY + lr * 0.24 });
+        }
+        if (p2.x - last.x > 60) {
+          pts.push({ x: Math.max(18, p2.x - 42), y: p2.y - 10 });
+        }
+      } else {
+        const mx = lerp(p1.x, p2.x, 0.48) + swayDir * swayAmt * 0.65;
+        const my = lerp(p1.y, p2.y, 0.45);
+        pts.push({ x: mx, y: my });
+        if (dx < -40) {
+          pts.push({ x: Math.max(16, p2.x - 42), y: p2.y + 8 });
+        }
+      }
+
+      pts.push({ x: p2.x, y: p2.y });
+      return pointsToSmoothSvgPath(pts);
+    }
+
+    /* Slightly wobbly circle overlapping 1.12 turns */
+    function buildWobblyCirclePath(cx, cy, rx, ry, seed = 0, startAng = -Math.PI * 0.92) {
+      const pts = [];
+      const steps = 38;
+      const turns = 1.12;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const ang = startAng + t * Math.PI * 2 * turns;
+        const wobble = 1 + 0.04 * Math.sin(ang * 3 + seed * 1.7) + 0.025 * Math.cos(ang * 5 + seed);
+        pts.push({
+          x: cx + Math.cos(ang) * rx * wobble,
+          y: cy + Math.sin(ang) * ry * wobble,
+        });
+      }
+      return pointsToSmoothSvgPath(pts);
+    }
+
+    function buildHeartPath(cx, cy, size = 18) {
+      return `M ${cx} ${cy + size * 0.45} ` +
+        `C ${cx - size * 1.25} ${cy - size * 0.2}, ${cx - size * 1.05} ${cy - size * 1.15}, ${cx - size * 0.08} ${cy - size * 0.42} ` +
+        `C ${cx} ${cy - size * 0.34}, ${cx} ${cy - size * 0.34}, ${cx + size * 0.08} ${cy - size * 0.42} ` +
+        `C ${cx + size * 1.05} ${cy - size * 1.15}, ${cx + size * 1.25} ${cy - size * 0.2}, ${cx} ${cy + size * 0.48}`;
+    }
+
+    function addInkPiece(d, strokeWidth = 2.6, kind = "ink", extra = {}) {
+      const path = createSvgEl("path", {
+        d,
+        fill: "none",
+        stroke: INK,
+        "stroke-width": strokeWidth,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+      });
+      inkLayer.appendChild(path);
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = `${len}`;
+      path.style.strokeDashoffset = `${len}`;
+      path.style.opacity = "0";
+      const startPt = path.getPointAtLength(0);
+      const endPt = path.getPointAtLength(len);
+      const downDist = endPt.y - startPt.y;
+      const budget =
+        downDist > len * 0.5 && downDist > 40
+          ? downDist * 0.72 + 10
+          : len * 0.08 + Math.max(0, downDist) * 0.6;
+      const piece = {
+        kind,
+        el: path,
+        length: len,
+        startPt: { x: startPt.x, y: startPt.y },
+        endPt: { x: endPt.x, y: endPt.y },
+        startY: startPt.y,
+        budget: Math.max(8, budget),
+        color: null,
+        ...extra,
+      };
+      pieces.push(piece);
+      return piece;
+    }
+
+    function addMovePiece(fromPt, toPt) {
+      const len = Math.hypot(toPt.x - fromPt.x, toPt.y - fromPt.y);
+      const piece = {
+        kind: "move",
+        startPt: { x: fromPt.x, y: fromPt.y },
+        endPt: { x: toPt.x, y: toPt.y },
+        startY: Math.min(fromPt.y, toPt.y),
+        length: len,
+        budget: Math.max(4, Math.min(12, len * 0.06)),
+      };
+      pieces.push(piece);
+      return piece;
+    }
+
+    function addWritePiece(el, onProgress = null) {
+      const layout = measureWrittenText(el);
+      const piece = {
+        kind: "write",
+        el,
+        layout,
+        startPt: layout.startPt,
+        endPt: layout.endPt,
+        startY: layout.startPt.y,
+        length: layout.totalLength,
+        budget: Math.max(24, layout.totalLength * 0.17),
+        color: null,
+        onProgress,
+      };
+      pieces.push(piece);
+      return piece;
+    }
+
+    function docRect(el) {
+      const r = el.getBoundingClientRect();
+      return {
+        left: r.left + window.scrollX,
+        right: r.right + window.scrollX,
+        top: r.top + window.scrollY,
+        bottom: r.bottom + window.scrollY,
+        width: r.width,
+        height: r.height,
+        cx: r.left + window.scrollX + r.width / 2,
+        cy: r.top + window.scrollY + r.height / 2,
+      };
+    }
+
+    function buildInkTimeline() {
+      // Preserve locked colours if rebuilding on resize
+      const prevProgressByKey = {};
+      const oldColorMap = {};
+      pieces.forEach((p, idx) => {
+        if (p.color) oldColorMap[idx] = p.color;
+        if (p._lastP !== undefined) prevProgressByKey[idx] = p._lastP;
+      });
+
+      const docW = Math.max(document.documentElement.clientWidth, document.body.scrollWidth);
+      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      inkLayer.setAttribute("viewBox", `0 0 ${docW} ${docH}`);
+      inkLayer.setAttribute("width", String(docW));
+      inkLayer.setAttribute("height", String(docH));
+      inkLayer.innerHTML = "";
+      pieces = [];
+
+      // Measure hero swoosh end & hero "hi, i'm ..."
+      heroLayout = measureWrittenText(heroHiEl);
+      const swooshPts = heroStrokes[3].pts;
+      heroSwooshEndDoc = heroBoxToDoc(swooshPts[swooshPts.length - 1]);
+      let cur = { x: heroSwooshEndDoc.x, y: heroSwooshEndDoc.y };
+
+      // 1) ABOUT
+      const aboutLayout = measureWrittenText(aboutHeadingEl);
+      addInkPiece(buildThreadPath(cur, { x: aboutLayout.startPt.x - 10, y: aboutLayout.startPt.y }, 1), 2.5, "thread");
+      const aboutGroup = document.querySelectorAll('[data-group="about"]');
+      const aboutWrite = addWritePiece(aboutHeadingEl, (p) => {
+        aboutGroup.forEach((el) => el.classList.toggle("is-in", p >= 0.35));
+      });
+      cur = aboutWrite.endPt;
+
+      // 2) PROCESS (route right & down around About paragraph + skills so ink never crosses text!)
+      const processHeadingEl = document.getElementById("process-heading");
+      const processLayout = measureWrittenText(processHeadingEl);
+      const aboutBlockR = docRect(aboutTextEl);
+      const skillsR = docRect(skillsListEl);
+      const aboutGutterX = Math.min(docW - 22, Math.max(aboutBlockR.right, skillsR.right) + (docW <= 720 ? 12 : 44));
+      const aboutVia = docW <= 720
+        ? [{ x: docW - 14, y: cur.y + 22 }, { x: docW - 14, y: skillsR.bottom + 26 }, { x: 24, y: skillsR.bottom + 54 }]
+        : [
+            { x: aboutGutterX, y: cur.y + 18 },
+            { x: aboutGutterX - 8, y: skillsR.bottom + 36 },
+            { x: Math.max(18, processLayout.startPt.x - 56), y: processLayout.startPt.y - 36 },
+          ];
+      addInkPiece(buildThreadPath(cur, { x: processLayout.startPt.x - 10, y: processLayout.startPt.y }, 2, aboutVia), 2.5, "thread");
+      const processKicker = document.querySelectorAll('[data-group="process"]');
+      const procWrite = addWritePiece(processHeadingEl, (p) => {
+        processKicker.forEach((el) => el.classList.toggle("is-in", p >= 0.1));
+      });
+      cur = procWrite.endPt;
+
+      // 4 Zigzag Process steps
+      const procHeadR = docRect(processHeadingEl);
+      const stepEls = document.querySelectorAll("#steps-list .step");
+      stepEls.forEach((stepEl, i) => {
+        const numWrap = stepEl.querySelector('[data-role="num-wrap"]');
+        const titleEl = stepEl.querySelector('[data-role="title"]');
+        const lineEl = stepEl.querySelector('[data-role="line"]');
+        const iconBox = stepEl.querySelector('[data-role="icon-box"]');
+        const nr = docRect(numWrap);
+
+        // Thread into step number (detour beneath Process heading on step 1 so it never crosses "launch.")
+        const circleD = buildWobblyCirclePath(nr.cx, nr.cy, Math.max(30, nr.width * 0.56), Math.max(34, nr.height * 0.52), i + 1);
+        const tempCircle = createSvgEl("path", { d: circleD });
+        inkLayer.appendChild(tempCircle);
+        const cEntry = tempCircle.getPointAtLength(0);
+        inkLayer.removeChild(tempCircle);
+        const stepVia = i === 0
+          ? [{ x: Math.min(docW - 22, cur.x + 28), y: procHeadR.bottom + 14 }, { x: lerp(cEntry.x, procHeadR.right, 0.45), y: procHeadR.bottom + 26 }]
+          : [];
+        addInkPiece(buildThreadPath(cur, { x: cEntry.x, y: cEntry.y }, i + 3, stepVia), 2.4, "thread");
+
+        // Circle the step number
+        const circPiece = addInkPiece(circleD, 2.6, "ink");
+        cur = circPiece.endPt;
+
+        // Write step name
+        const titleLayout = measureWrittenText(titleEl);
+        addMovePiece(cur, titleLayout.startPt);
+        const tw = addWritePiece(titleEl, (p) => {
+          lineEl.classList.toggle("is-in", p >= 0.3);
+        });
+        cur = tw.endPt;
+
+        // Draw step icon stroke by stroke inside 140x120 box (2x scale of 70x60 paths)
+        const ir = docRect(iconBox);
+        const iconName = iconBox.dataset.icon;
+        const iconPaths = STEP_ICONS[iconName] || [];
+        const sx = ir.width / 70;
+        const sy = ir.height / 60;
+        iconPaths.forEach((rawD) => {
+          const scaledD = scaleSvgPath(rawD, ir.left, ir.top, sx, sy);
+          const tmp = createSvgEl("path", { d: scaledD });
+          inkLayer.appendChild(tmp);
+          const sp = tmp.getPointAtLength(0);
+          inkLayer.removeChild(tmp);
+          addMovePiece(cur, { x: sp.x, y: sp.y });
+          const ip = addInkPiece(scaledD, 2.5, "ink");
+          cur = ip.endPt;
+        });
+      });
+
+      // 3) WORK
+      const workHeadingEl = document.getElementById("work-heading");
+      const workLayout = measureWrittenText(workHeadingEl);
+      addInkPiece(buildThreadPath(cur, { x: workLayout.startPt.x - 10, y: workLayout.startPt.y }, 7), 2.5, "thread");
+      const workKicker = document.querySelectorAll('[data-group="work"]');
+      const workWrite = addWritePiece(workHeadingEl, (p) => {
+        workKicker.forEach((el) => el.classList.toggle("is-in", p >= 0.1));
+      });
+      cur = workWrite.endPt;
+
+      // Hand-drawn underline under "Things I've made."
+      const wr = docRect(workHeadingEl);
+      const ulPts = [
+        { x: wr.left + 4, y: wr.bottom + 4 },
+        { x: wr.left + wr.width * 0.34, y: wr.bottom + 8 },
+        { x: wr.left + wr.width * 0.68, y: wr.bottom + 2 },
+        { x: wr.right - 2, y: wr.bottom + 6 },
+      ];
+      const ulD = pointsToSmoothSvgPath(ulPts);
+      addMovePiece(cur, ulPts[0]);
+      const ulPiece = addInkPiece(ulD, 2.8, "ink");
+      cur = ulPiece.endPt;
+
+      // Checkmarks for each project card
+      const cardSlots = document.querySelectorAll("#work-grid .work-card-slot");
+      cardSlots.forEach((slot) => {
+        const anchor = slot.querySelector('[data-role="tick"]');
+        const ar = docRect(anchor);
+        const tickPts = [
+          { x: ar.left + 4, y: ar.top + 16 },
+          { x: ar.left + 13, y: ar.top + 25 },
+          { x: ar.left + 30, y: ar.top + 5 },
+        ];
+        const tickD = `M ${tickPts[0].x.toFixed(1)} ${tickPts[0].y.toFixed(1)} Q ${(tickPts[1].x - 2).toFixed(1)} ${(tickPts[1].y - 1).toFixed(1)}, ${tickPts[1].x.toFixed(1)} ${tickPts[1].y.toFixed(1)} Q ${(tickPts[1].x + 7).toFixed(1)} ${(tickPts[2].y + 10).toFixed(1)}, ${tickPts[2].x.toFixed(1)} ${tickPts[2].y.toFixed(1)}`;
+        addMovePiece(cur, tickPts[0]);
+        const tp = addInkPiece(tickD, 3.0, "ink", {
+          onProgress: (p) => slot.classList.toggle("is-in", p >= 0.12),
+        });
+        cur = tp.endPt;
+      });
+
+      // 4) CONTACT (curve neatly around the last project card's right edge so ink never crosses its screenshot!)
+      const contactHeadingEl = document.getElementById("contact-heading");
+      const contactLayout = measureWrittenText(contactHeadingEl);
+      const lastCardSlot = cardSlots[cardSlots.length - 1];
+      const lastCardR = lastCardSlot ? docRect(lastCardSlot) : null;
+      const contactVia = lastCardR
+        ? [
+            { x: Math.min(docW - 18, lastCardR.right + (docW <= 720 ? 12 : 24)), y: lastCardR.top + 36 },
+            { x: Math.min(docW - 18, lastCardR.right + (docW <= 720 ? 12 : 20)), y: lastCardR.bottom + 28 },
+            { x: Math.max(18, contactLayout.startPt.x - 58), y: contactLayout.startPt.y - 44 },
+          ]
+        : [];
+      addInkPiece(buildThreadPath(cur, { x: contactLayout.startPt.x - 10, y: contactLayout.startPt.y }, 9, contactVia), 2.5, "thread");
+      const contactKicker = document.querySelectorAll('[data-group="contact"]');
+      const contactWrite = addWritePiece(contactHeadingEl, (p) => {
+        contactKicker.forEach((el) => el.classList.toggle("is-in", p >= 0.1));
+      });
+      cur = contactWrite.endPt;
+
+      // Curvy arrow from end of Contact heading to Contact button
+      const br = docRect(contactBtnEl);
+      const arrowStart = { x: Math.min(docW - 28, cur.x + 16), y: cur.y + 4 };
+      const arrowEnd = { x: br.cx + 12, y: br.top - 16 };
+      const arrowD = pointsToSmoothSvgPath([
+        arrowStart,
+        { x: Math.min(docW - 20, arrowStart.x + 30), y: lerp(arrowStart.y, arrowEnd.y, 0.35) },
+        { x: arrowEnd.x + 36, y: lerp(arrowStart.y, arrowEnd.y, 0.72) },
+        arrowEnd,
+      ]);
+      addMovePiece(cur, arrowStart);
+      const arrowPiece = addInkPiece(arrowD, 2.5, "ink");
+      // Arrowhead wings
+      const head1 = `M ${(arrowEnd.x - 11).toFixed(1)} ${(arrowEnd.y - 8).toFixed(1)} L ${arrowEnd.x.toFixed(1)} ${arrowEnd.y.toFixed(1)} L ${(arrowEnd.x + 8).toFixed(1)} ${(arrowEnd.y - 12).toFixed(1)}`;
+      addMovePiece(arrowPiece.endPt, { x: arrowEnd.x - 11, y: arrowEnd.y - 8 });
+      const headPiece = addInkPiece(head1, 2.5, "ink");
+      cur = headPiece.endPt;
+
+      // Circle around the contact button
+      const btnCircleD = buildWobblyCirclePath(br.cx, br.cy, br.width * 0.56 + 10, br.height * 0.62 + 10, 12);
+      const tmpBtn = createSvgEl("path", { d: btnCircleD });
+      inkLayer.appendChild(tmpBtn);
+      const bStart = tmpBtn.getPointAtLength(0);
+      inkLayer.removeChild(tmpBtn);
+      addMovePiece(cur, { x: bStart.x, y: bStart.y });
+      const contactLinksGroup = document.querySelectorAll('[data-group="contact-links"]');
+      const btnCirclePiece = addInkPiece(btnCircleD, 2.7, "ink", {
+        onProgress: (p) => contactLinksGroup.forEach((el) => el.classList.toggle("is-in", p >= 0.45)),
+      });
+      cur = btnCirclePiece.endPt;
+
+      // Small heart next to the button (desktop right side; phone below)
+      const isMobile = window.innerWidth <= 720;
+      const heartCx = isMobile ? br.cx - 48 : br.right + 56;
+      const heartCy = isMobile ? br.bottom + 46 : br.cy;
+      const heartD = buildHeartPath(heartCx, heartCy, isMobile ? 17 : 20);
+      const tmpH = createSvgEl("path", { d: heartD });
+      inkLayer.appendChild(tmpH);
+      const hStart = tmpH.getPointAtLength(0);
+      inkLayer.removeChild(tmpH);
+      addMovePiece(cur, { x: hStart.x, y: hStart.y });
+      const waxSealEl = document.getElementById("wax-seal");
+      const heartPiece = addInkPiece(heartD, 2.6, "ink", {
+        onProgress: (p) => {
+          waxSealEl.classList.toggle("is-stamped", p >= 0.85);
+        },
+      });
+      cur = heartPiece.endPt;
+
+      // Lay pieces end-to-end on virtual scroll line (rebalanced so pen tracks right inside 30-85% viewport height)
+      let prevEnd = heroSwooshEndDoc.y;
+      pieces.forEach((piece, idx) => {
+        if (piece.kind === "move") {
+          piece.budget = Math.max(3, Math.min(8, piece.length * 0.04));
+        } else if (piece.kind === "write") {
+          piece.budget = Math.max(16, piece.length * 0.12);
+        } else if (piece.kind === "ink") {
+          const down = piece.endPt.y - piece.startPt.y;
+          piece.budget = down > piece.length * 0.5 && down > 40
+            ? down * 0.88 + 8
+            : Math.max(6, piece.length * 0.05 + Math.max(0, down) * 0.5);
+        } else if (piece.kind === "thread") {
+          const down = piece.endPt.y - piece.startPt.y;
+          piece.budget = Math.max(24, Math.max(0, down) * 0.90 + 10);
+        }
+        // Keep vStart anchored near document Y without drifting far ahead on icon clusters
+        piece.vStart = Math.max(prevEnd, piece.startY - 60);
+        if (piece.startY - prevEnd < -220) {
+          // Mild catch-up only impossible to reorder; keep monotonic ordering
+          piece.budget *= 0.55;
+        }
+        piece.vEnd = piece.vStart + piece.budget;
+        prevEnd = piece.vEnd;
+        if (oldColorMap[idx]) piece.color = oldColorMap[idx];
+      });
+      lastVEnd = prevEnd;
+
+      if (REDUCED_MOTION) {
+        revealAllReducedMotion();
+      } else {
+        // Re-apply immediately to keep scroll position visually consistent
+        renderScrollPieces(currentV);
+      }
+    }
+
+    /* Scale an SVG path containing M/L/Q/C/A/Z commands into document coordinates */
+    function scaleSvgPath(d, ox, oy, sx, sy) {
+      const tokens = d.match(/[a-zA-Z]|-?\d*\.?\d+/g) || [];
+      let cmd = "";
+      let out = [];
+      let i = 0;
+      while (i < tokens.length) {
+        if (/^[a-zA-Z]$/.test(tokens[i])) {
+          cmd = tokens[i++];
+          out.push(cmd);
+          if (cmd === "Z" || cmd === "z") continue;
+        }
+        if (cmd === "A") {
+          const rx = parseFloat(tokens[i++]) * sx;
+          const ry = parseFloat(tokens[i++]) * sy;
+          const rot = tokens[i++];
+          const laf = tokens[i++];
+          const sf = tokens[i++];
+          const x = ox + parseFloat(tokens[i++]) * sx;
+          const y = oy + parseFloat(tokens[i++]) * sy;
+          out.push(rx.toFixed(1), ry.toFixed(1), rot, laf, sf, x.toFixed(1), y.toFixed(1));
+        } else {
+          const x = ox + parseFloat(tokens[i++]) * sx;
+          const y = oy + parseFloat(tokens[i++]) * sy;
+          out.push(x.toFixed(1), y.toFixed(1));
+        }
+      }
+      return out.join(" ");
+    }
+
+    function revealAllReducedMotion() {
+      heroProgress = [1, 1, 1, 1];
+      heroStrokes.forEach((s) => (s.color = INK));
+      renderHeroCanvas();
+      heroLayout = measureWrittenText(heroHiEl);
+      applyWriteProgress(heroHiEl, heroLayout, 1, INK);
+      document.getElementById("site-nav").classList.add("is-visible");
+      document.querySelectorAll(".hero-stagger, .fade-reveal, .work-card-slot").forEach((el) => el.classList.add("is-in"));
+      document.getElementById("wax-seal").classList.add("is-stamped");
+      pieces.forEach((piece) => {
+        if (piece.kind === "ink" || piece.kind === "thread") {
+          piece.el.style.stroke = INK;
+          piece.el.style.strokeDashoffset = "0";
+          piece.el.style.opacity = "1";
+        } else if (piece.kind === "write") {
+          applyWriteProgress(piece.el, piece.layout, 1, INK);
+        }
+      });
+    }
+
+    function renderScrollPieces(v) {
+      let activePiece = null;
+      let lastFinished = null;
+      let penTarget = null;
+
+      pieces.forEach((piece) => {
+        const span = Math.max(1, piece.vEnd - piece.vStart);
+        const p = v <= 0 ? 0 : clamp((v - piece.vStart) / span, 0, 1);
+        piece._lastP = p;
+
+        if (piece.kind === "ink" || piece.kind === "thread") {
+          if (p <= 0.001) {
+            piece.el.style.opacity = "0";
+            piece.el.style.strokeDashoffset = `${piece.length}`;
+            piece.color = null;
+          } else {
+            if (!piece.color) {
+              piece.color = INK;
+              piece.el.style.stroke = piece.color;
+            }
+            piece.el.style.opacity = "1";
+            piece.el.style.strokeDashoffset = `${(piece.length * (1 - p)).toFixed(2)}`;
+          }
+          if (piece.onProgress) piece.onProgress(p);
+          if (p > 0.001 && p < 0.999) activePiece = { piece, p };
+          else if (p >= 0.999) lastFinished = piece;
+        } else if (piece.kind === "write") {
+          if (p <= 0.001) {
+            piece.color = null;
+          } else if (!piece.color) {
+            piece.color = INK;
+          }
+          const res = applyWriteProgress(piece.el, piece.layout, p, piece.color || INK);
+          if (piece.onProgress) piece.onProgress(p);
+          if (p > 0.001 && p < 0.999) {
+            activePiece = { piece, p, res };
+          } else if (p >= 0.999) {
+            lastFinished = piece;
+          }
+        } else if (piece.kind === "move") {
+          if (p > 0.001 && p < 0.999) activePiece = { piece, p };
+          else if (p >= 0.999) lastFinished = piece;
+        }
+      });
+
+      if (activePiece) {
+        const { piece, p, res } = activePiece;
+        if (piece.kind === "ink" || piece.kind === "thread") {
+          const pt = piece.el.getPointAtLength(piece.length * p);
+          penTarget = { x: pt.x - window.scrollX, y: pt.y - window.scrollY, lift: 0, arc: 0 };
+        } else if (piece.kind === "write") {
+          penTarget = { x: res.x - window.scrollX, y: res.y - window.scrollY, lift: res.lift, arc: 0 };
+        } else if (piece.kind === "move") {
+          const x = lerp(piece.startPt.x, piece.endPt.x, easeInOutQuad(p));
+          const y = lerp(piece.startPt.y, piece.endPt.y, easeInOutQuad(p));
+          const arc = Math.sin(p * Math.PI) * 14;
+          penTarget = { x: x - window.scrollX, y: y - window.scrollY, lift: 1, arc };
+        }
+      } else if (lastFinished) {
+        penTarget = {
+          x: lastFinished.endPt.x - window.scrollX,
+          y: lastFinished.endPt.y - window.scrollY,
+          lift: 1,
+          arc: 0,
+        };
+      }
+      return penTarget;
+    }
+
+    /* =====================================================================
+       08 / HERO DOODLE CANVAS (mouse / stylus, normalized coords on resize)
+       ===================================================================== */
+    const heroEl = document.getElementById("hero");
+    const doodleCanvas = document.getElementById("doodle-canvas");
+    const doodleCtx = doodleCanvas.getContext("2d");
+    const clearDoodleBtn = document.getElementById("clear-doodle");
+
+    const doodleStrokes = []; // [{ color, pts: [{ux, uy}] }] relative to heroCanvas 760x300 box
+    let activeDoodle = null;
+    let isPointerInHero = false;
+    let pointerVP = { x: 0, y: 0 };
+
+    function clientToHeroNorm(clientX, clientY) {
+      const cr = heroCanvas.getBoundingClientRect();
+      return {
+        ux: (clientX - cr.left) / Math.max(1, cr.width),
+        uy: (clientY - cr.top) / Math.max(1, cr.height),
+      };
+    }
+
+    function heroNormToDoodlePx(pt) {
+      const cr = heroCanvas.getBoundingClientRect();
+      const hr = heroEl.getBoundingClientRect();
+      return {
+        x: (cr.left - hr.left) + pt.ux * cr.width,
+        y: (cr.top - hr.top) + pt.uy * cr.height,
+      };
+    }
+
+    function sizeDoodleCanvas() {
+      const r = heroEl.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      doodleCanvas.width = Math.max(1, Math.round(r.width * dpr));
+      doodleCanvas.height = Math.max(1, Math.round(r.height * dpr));
+      doodleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawDoodles();
+    }
+
+    function redrawDoodles() {
+      const r = heroEl.getBoundingClientRect();
+      doodleCtx.clearRect(0, 0, r.width, r.height);
+      doodleStrokes.forEach((stroke) => {
+        if (stroke.pts.length < 2) return;
+        for (let i = 1; i < stroke.pts.length; i++) {
+          drawNibSegment(doodleCtx, heroNormToDoodlePx(stroke.pts[i - 1]), heroNormToDoodlePx(stroke.pts[i]), 8, stroke.color);
+        }
+      });
+      clearDoodleBtn.classList.toggle("is-visible", doodleStrokes.length > 0);
+    }
+
+    function isInteractiveTarget(t) {
+      return Boolean(t && t.closest && t.closest("a, button, .bottle-btn, .clear-doodle, .site-nav"));
+    }
+
+    heroEl.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch") return;
+      isPointerInHero = true;
+      pointerVP = { x: e.clientX, y: e.clientY };
+    });
+
+    heroEl.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "touch") return;
+      isPointerInHero = false;
+      activeDoodle = null;
+    });
+
+    heroEl.addEventListener("pointerdown", (e) => {
+      if (REDUCED_MOTION || e.pointerType === "touch" || e.button !== 0) return;
+      if (isInteractiveTarget(e.target)) return;
+      const pt = clientToHeroNorm(e.clientX, e.clientY);
+      activeDoodle = { color: INK, pts: [pt] };
+      doodleStrokes.push(activeDoodle);
+      pointerVP = { x: e.clientX, y: e.clientY };
+      isPointerInHero = true;
+      clearDoodleBtn.classList.add("is-visible");
+      if (heroEl.setPointerCapture) {
+        try { heroEl.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      e.preventDefault();
+    });
+
+    heroEl.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      pointerVP = { x: e.clientX, y: e.clientY };
+      isPointerInHero = true;
+      if (!activeDoodle) return;
+      const prev = activeDoodle.pts[activeDoodle.pts.length - 1];
+      const next = clientToHeroNorm(e.clientX, e.clientY);
+      activeDoodle.pts.push(next);
+      drawNibSegment(doodleCtx, heroNormToDoodlePx(prev), heroNormToDoodlePx(next), 8, activeDoodle.color);
+    });
+
+    function endDoodle() {
+      activeDoodle = null;
+    }
+    heroEl.addEventListener("pointerup", endDoodle);
+    heroEl.addEventListener("pointercancel", endDoodle);
+
+    clearDoodleBtn.addEventListener("click", () => {
+      doodleStrokes.length = 0;
+      redrawDoodles();
+    });
+
+    /* =====================================================================
+       09 / INK BOTTLE DIP ANIMATION
+       ===================================================================== */
+    const bottleBtn = document.getElementById("bottle-btn");
+    const ripple1 = document.getElementById("bottle-ripple-1");
+    const ripple2 = document.getElementById("bottle-ripple-2");
+    let dipAnim = null;
+
+    function getBottleInkSurfaceVP() {
+      const r = bottleBtn.querySelector("img").getBoundingClientRect();
+      // Approximate rotated centre point (subtle -4deg tilt is small around 50% 80%)
+      const sx = POINTS.bottle.inkSurface.cx / POINTS.bottle.width;
+      const sy = POINTS.bottle.inkSurface.cy / POINTS.bottle.height;
+      return {
+        x: r.left + r.width * sx,
+        y: r.top + r.height * sy,
+      };
+    }
+
+    function triggerBottleRipple() {
+      [ripple1, ripple2].forEach((el, idx) => {
+        el.classList.remove("is-rippling");
+        void el.getBoundingClientRect();
+        el.style.animationDelay = `${idx * 160}ms`;
+        el.classList.add("is-rippling");
+      });
+    }
+
+    function spawnInkDrop(x, y, color) {
+      inkDropEl.style.background = color;
+      inkDropEl.style.left = `${x}px`;
+      inkDropEl.style.top = `${y}px`;
+      inkDropEl.style.opacity = "1";
+      inkDropEl.style.transition = "none";
+      inkDropEl.style.transform = "translate(-50%, -50%) scale(0.9)";
+      requestAnimationFrame(() => {
+        inkDropEl.style.transition = "transform 0.55s cubic-bezier(0.55, 0.08, 0.85, 0.65), opacity 0.55s ease";
+        inkDropEl.style.transform = "translate(-50%, 38px) scale(0.45)";
+        inkDropEl.style.opacity = "0";
+      });
+    }
+
+    function startBottleDip() {
+      if (REDUCED_MOTION) {
+        inkIndex = (inkIndex + 1) % INK_PALETTE.length;
+        INK = INK_PALETTE[inkIndex].hex;
+        try { localStorage.setItem("ink-portfolio-color", INK); } catch (_) {}
+        applyBottleInkColor();
+        return;
+      }
+      if (dipAnim) return;
+      const fromPt = { x: penState.x, y: penState.y };
+      const dipPt = getBottleInkSurfaceVP();
+      dipAnim = {
+        start: performance.now(),
+        fromPt,
+        dipPt,
+        swapped: false,
+        dropped: false,
+      };
+    }
+
+    bottleBtn.addEventListener("click", startBottleDip);
+
+    /* =====================================================================
+       10 / INTRO SEQUENCE (~7.65s, plays once, instant finish on scroll)
+       ===================================================================== */
+    const siteNav = document.getElementById("site-nav");
+    const heroStaggers = [
+      siteNav,
+      heroHeadlineEl,
+      heroSublineEl,
+      document.getElementById("hero-actions"),
+      document.getElementById("hero-hint"),
+    ];
+
+    let introDone = false;
+    let introStart = 0;
+
+    function finishIntroInstantly() {
+      if (introDone) return;
+      introDone = true;
+      heroProgress = [1, 1, 1, 1];
+      heroStrokes.forEach((s) => { if (!s.color) s.color = INK; });
+      renderHeroCanvas();
+      applyWriteProgress(heroHiEl, heroLayout, 1, INK);
+      heroStaggers.forEach((el, i) => {
+        setTimeout(() => {
+          el.classList.add(el === siteNav ? "is-visible" : "is-in");
+        }, i * 140);
+      });
+      const endPt = heroBoxToViewport(heroStrokes[3].pts[heroStrokes[3].pts.length - 1]);
+      setPenTarget(endPt.x, endPt.y, 1, 0, true);
+    }
+
+    function tickIntro(now) {
+      if (introDone) return;
+      if (window.scrollY > 4) {
+        finishIntroInstantly();
+        return;
+      }
+      const t = (now - introStart) / 1000;
+      const offRight = { x: window.innerWidth + 140, y: Math.max(80, heroLayout.startPt.y - 120) };
+      const hiStartVP = { x: heroLayout.startPt.x - window.scrollX, y: heroLayout.startPt.y - window.scrollY };
+      const mainStartVP = heroBoxToViewport(heroStrokes[0].pts[0]);
+      const crossStartVP = heroBoxToViewport(heroStrokes[1].pts[0]);
+      const crossEndVP = heroBoxToViewport(heroStrokes[1].pts[heroStrokes[1].pts.length - 1]);
+      const dotStartVP = heroBoxToViewport(heroStrokes[2].pts[0]);
+      const dotEndVP = heroBoxToViewport(heroStrokes[2].pts[heroStrokes[2].pts.length - 1]);
+      const swooshStartVP = heroBoxToViewport(heroStrokes[3].pts[0]);
+
+      // Timings (seconds):
+      // 0.00-0.70 glide in
+      // 0.70-1.80 write "hi, i'm saransh"
+      // 1.80-2.25 lift & move to "portfolio"
+      // 2.25-5.55 write main (3.3s)
+      // 5.55-5.80 lift to t cross
+      // 5.80-6.15 cross t (0.35s)
+      // 6.15-6.35 lift to i dot
+      // 6.35-6.47 dot i (0.12s)
+      // 6.47-6.65 lift to swoosh
+      // 6.65-7.65 draw swoosh (1.0s)
+      if (t < 0.70) {
+        const p = easeInOutQuad(t / 0.70);
+        setPenTarget(lerp(offRight.x, hiStartVP.x, p), lerp(offRight.y, hiStartVP.y, p), 1, Math.sin(p * Math.PI) * 24, false);
+      } else if (t < 1.80) {
+        const p = (t - 0.70) / 1.10;
+        const res = applyWriteProgress(heroHiEl, heroLayout, p, INK);
+        setPenTarget(res.x - window.scrollX, res.y - window.scrollY, res.lift, 0, false);
+      } else if (t < 2.25) {
+        applyWriteProgress(heroHiEl, heroLayout, 1, INK);
+        const hiEndVP = { x: heroLayout.endPt.x - window.scrollX, y: heroLayout.endPt.y - window.scrollY };
+        const p = easeInOutQuad((t - 1.80) / 0.45);
+        setPenTarget(lerp(hiEndVP.x, mainStartVP.x, p), lerp(hiEndVP.y, mainStartVP.y, p), 1, Math.sin(p * Math.PI) * 28, false);
+      } else if (t < 5.55) {
+        const p = (t - 2.25) / 3.30;
+        heroProgress[0] = p;
+        renderHeroCanvas();
+        const { pt } = getStrokePointAtCost(heroStrokes[0], p);
+        const vp = heroBoxToViewport(pt);
+        setPenTarget(vp.x, vp.y, 0, 0, false);
+      } else if (t < 5.80) {
+        heroProgress[0] = 1;
+        renderHeroCanvas();
+        const mainEndVP = heroBoxToViewport(heroStrokes[0].pts[heroStrokes[0].pts.length - 1]);
+        const p = easeInOutQuad((t - 5.55) / 0.25);
+        setPenTarget(lerp(mainEndVP.x, crossStartVP.x, p), lerp(mainEndVP.y, crossStartVP.y, p), 1, Math.sin(p * Math.PI) * 28, false);
+      } else if (t < 6.15) {
+        const p = (t - 5.80) / 0.35;
+        heroProgress[1] = p;
+        renderHeroCanvas();
+        const { pt } = getStrokePointAtCost(heroStrokes[1], p);
+        const vp = heroBoxToViewport(pt);
+        setPenTarget(vp.x, vp.y, 0, 0, false);
+      } else if (t < 6.35) {
+        heroProgress[1] = 1;
+        renderHeroCanvas();
+        const p = easeInOutQuad((t - 6.15) / 0.20);
+        setPenTarget(lerp(crossEndVP.x, dotStartVP.x, p), lerp(crossEndVP.y, dotStartVP.y, p), 1, Math.sin(p * Math.PI) * 28, false);
+      } else if (t < 6.47) {
+        const p = (t - 6.35) / 0.12;
+        heroProgress[2] = p;
+        renderHeroCanvas();
+        const { pt } = getStrokePointAtCost(heroStrokes[2], p);
+        const vp = heroBoxToViewport(pt);
+        setPenTarget(vp.x, vp.y, 0, 0, false);
+      } else if (t < 6.65) {
+        heroProgress[2] = 1;
+        renderHeroCanvas();
+        const p = easeInOutQuad((t - 6.47) / 0.18);
+        setPenTarget(lerp(dotEndVP.x, swooshStartVP.x, p), lerp(dotEndVP.y, swooshStartVP.y, p), 1, Math.sin(p * Math.PI) * 28, false);
+      } else if (t < 7.65) {
+        const p = (t - 6.65) / 1.00;
+        heroProgress[3] = p;
+        renderHeroCanvas();
+        const { pt } = getStrokePointAtCost(heroStrokes[3], p);
+        const vp = heroBoxToViewport(pt);
+        setPenTarget(vp.x, vp.y, 0, 0, false);
+      } else {
+        finishIntroInstantly();
+      }
+    }
+
+    /* =====================================================================
+       11 / MAIN ANIMATION LOOP
+       ===================================================================== */
+    function mainLoop(now) {
+      // Frosted nav state
+      siteNav.classList.toggle("is-scrolled", window.scrollY > 36);
+
+      if (REDUCED_MOTION) return;
+
+      // Active ink-bottle dip overrides pen motion temporarily
+      if (dipAnim) {
+        const e = (now - dipAnim.start) / 1000;
+        const { fromPt, dipPt } = dipAnim;
+        if (e < 0.42) {
+          const p = easeInOutQuad(e / 0.42);
+          setPenTarget(lerp(fromPt.x, dipPt.x, p), lerp(fromPt.y, dipPt.y - 46, p), 1, Math.sin(p * Math.PI) * 26, false);
+        } else if (e < 0.62) {
+          const p = easeInOutQuad((e - 0.42) / 0.20);
+          setPenTarget(dipPt.x, lerp(dipPt.y - 46, dipPt.y + 8, p), 0.35, 0, false);
+        } else if (e < 0.78) {
+          if (!dipAnim.swapped) {
+            dipAnim.swapped = true;
+            inkIndex = (inkIndex + 1) % INK_PALETTE.length;
+            INK = INK_PALETTE[inkIndex].hex;
+            try { localStorage.setItem("ink-portfolio-color", INK); } catch (_) {}
+            applyBottleInkColor();
+            triggerBottleRipple();
+          }
+          setPenTarget(dipPt.x, dipPt.y + 6, 0.2, 0, false);
+        } else if (e < 1.05) {
+          const p = easeOutCubic((e - 0.78) / 0.27);
+          const outY = lerp(dipPt.y + 6, dipPt.y - 54, p);
+          setPenTarget(dipPt.x, outY, 1, 8, false);
+          if (!dipAnim.dropped && p > 0.65) {
+            dipAnim.dropped = true;
+            spawnInkDrop(dipPt.x, outY + 2, INK);
+          }
+        } else if (e < 1.45) {
+          const p = easeInOutQuad((e - 1.05) / 0.40);
+          const retPt = window.scrollY < 4
+            ? heroBoxToViewport(heroStrokes[3].pts[heroStrokes[3].pts.length - 1])
+            : fromPt;
+          setPenTarget(lerp(dipPt.x, retPt.x, p), lerp(dipPt.y - 54, retPt.y, p), 1, Math.sin(p * Math.PI) * 18, false);
+        } else {
+          dipAnim = null;
+        }
+        updatePenFrame();
+        requestAnimationFrame(mainLoop);
+        return;
+      }
+
+      if (!introDone) {
+        tickIntro(now);
+      } else {
+        const winH = window.innerHeight;
+        const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        const maxScroll = Math.max(0, docH - winH);
+        const sy = window.scrollY;
+        const targetV = sy < 2 ? 0 : Math.max(sy + winH * 0.62, lastVEnd - (maxScroll - 20 - sy) * 2.5);
+        currentV += (targetV - currentV) * 0.22;
+        if (Math.abs(targetV - currentV) < 0.25) currentV = targetV;
+
+        const scrollPenTarget = renderScrollPieces(currentV);
+
+        if (sy < 4 && (activeDoodle || isPointerInHero) && !IS_COARSE) {
+          setPenTarget(pointerVP.x, pointerVP.y, activeDoodle ? 0 : 1, 0, false);
+        } else if (scrollPenTarget) {
+          setPenTarget(scrollPenTarget.x, scrollPenTarget.y, scrollPenTarget.lift, scrollPenTarget.arc, false);
+        } else {
+          const rest = heroBoxToViewport(heroStrokes[3].pts[heroStrokes[3].pts.length - 1]);
+          setPenTarget(rest.x, rest.y, 1, 0, false);
+        }
+      }
+
+      updatePenFrame();
+      requestAnimationFrame(mainLoop);
+    }
+
+    document.getElementById("footer-rewind").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+    });
+
+    /* Debug hook for automated scroll verification */
+    window.__INK_DEBUG__ = () => {
+      const r = penWrap.getBoundingClientRect();
+      return {
+        introDone,
+        ink: INK,
+        scrollY: Math.round(window.scrollY),
+        winH: window.innerHeight,
+        docH: document.documentElement.scrollHeight,
+        currentV: Math.round(currentV),
+        lastVEnd: Math.round(lastVEnd),
+        penX: Math.round(penState.x),
+        penY: Math.round(penState.y),
+        penViewportYPct: Number(((penState.y / window.innerHeight) * 100).toFixed(1)),
+        penLift: Number(penState.lift.toFixed(2)),
+        penRectTop: Math.round(r.top),
+        pieceCount: pieces.length,
+        doodleCount: doodleStrokes.length,
+      };
+    };
+
+    window.__FINISH_INTRO__ = () => finishIntroInstantly();
+
+    /* =====================================================================
+       12 / BOOT & DEBOUNCED RESIZE
+       ===================================================================== */
+    let resizeTimer = null;
+    function handleResize() {
+      sizePen();
+      sizeHeroCanvas();
+      sizeDoodleCanvas();
+      buildInkTimeline();
+    }
+
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(handleResize, 150);
+    });
+
+    window.addEventListener("scroll", () => {
+      if (!introDone && window.scrollY > 4) {
+        finishIntroInstantly();
+      }
+    }, { passive: true });
+
+    async function boot() {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      sizePen();
+      sizeHeroCanvas();
+      sizeDoodleCanvas();
+      buildInkTimeline();
+
+      if (REDUCED_MOTION) {
+        siteNav.classList.add("is-visible");
+        revealAllReducedMotion();
+        return;
+      }
+
+      if (window.scrollY > 4) {
+        finishIntroInstantly();
+      } else {
+        const offStart = { x: window.innerWidth + 180, y: Math.max(80, heroLayout.startPt.y - 120) };
+        setPenTarget(offStart.x, offStart.y, 1, 0, true);
+        introStart = performance.now();
+      }
+      requestAnimationFrame(mainLoop);
+    }
+
+    boot();
+  </script>
+</body>
+</html>
